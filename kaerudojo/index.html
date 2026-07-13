@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Kaeru Dojo — Typing Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Noto+Sans+JP:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Ambient night backdrop, present behind every screen -->
+<div class="scene" aria-hidden="true">
+  <div class="bg-layer bg-training active"></div>
+  <div class="bg-layer bg-boss"></div>
+  <div class="scrim"></div>
+</div>
+
+<div id="app">
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <header class="topbar topbar--home">
+      <span class="rune-tag">壱</span>
+      <h1 class="brand">Kaeru Dojo</h1>
+      <span class="rune-tag">弐</span>
+    </header>
+    <p class="tagline">Your fingers already know the way. Let's wake them up.</p>
+
+    <nav class="menu-plaques">
+      <button class="plaque plaque--primary" data-nav="chapters">Dojo Gates</button>
+      <button class="plaque" data-nav="boss-select">Boss Fight</button>
+      <button class="plaque" id="home-btn-training">Ninja Training</button>
+      <button class="plaque" data-nav="options">Options</button>
+    </nav>
+
+    <div class="rank-strip" id="home-rank-strip">
+      <div class="rank-card">
+        <span class="rank-label">Rank</span>
+        <span class="rank-value" id="home-rank">Novice</span>
+      </div>
+      <div class="rank-card">
+        <span class="rank-label">Chapters Cleared</span>
+        <span class="rank-value" id="home-cleared">0 / 0</span>
+      </div>
+      <div class="rank-card">
+        <span class="rank-label">Best Speed</span>
+        <span class="rank-value" id="home-best-wpm">— wpm</span>
+      </div>
+      <div class="rank-card">
+        <span class="rank-label">Training Best</span>
+        <span class="rank-value" id="home-training-best">0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER PATH -->
+  <section class="screen" id="screen-chapters">
+    <header class="topbar">
+      <button class="back-btn" data-nav="home">← Dojo</button>
+      <h2 class="screen-title">The Training Path</h2>
+      <span class="spacer"></span>
+    </header>
+    <p class="screen-sub">Walk each gate in order. Clear the trial to open the next.</p>
+    <div class="torii-path" id="torii-path"></div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="screen" id="screen-practice">
+    <header class="topbar">
+      <button class="back-btn" data-nav="chapters">← Path</button>
+      <h2 class="screen-title" id="practice-title">Chapter</h2>
+      <span class="spacer"></span>
+    </header>
+    <p class="screen-sub" id="practice-sub">Loosen your grip. Type the scroll below to warm up.</p>
+
+    <div class="scroll-panel">
+      <div class="drill-text" id="practice-text"></div>
+    </div>
+
+    <div class="hint-row">
+      <span id="practice-progress">0%</span>
+      <button class="plaque plaque--small" id="practice-restart">Restart Drill</button>
+      <button class="plaque plaque--primary plaque--small" id="practice-to-test" disabled>Take the Trial →</button>
+    </div>
+
+    <div class="vkeyboard" id="kb-practice"></div>
+  </section>
+
+  <!-- TEST / TRIAL -->
+  <section class="screen" id="screen-test">
+    <header class="topbar">
+      <button class="back-btn" data-nav="practice">← Warm Up Again</button>
+      <h2 class="screen-title">Trial</h2>
+      <span class="spacer"></span>
+    </header>
+    <p class="screen-sub">Pass with <strong>30+ WPM</strong> and <strong>90%+ accuracy</strong> to earn the gate.</p>
+
+    <div class="stat-row">
+      <div class="stat-chip"><span>Time</span><strong id="test-time">0s</strong></div>
+      <div class="stat-chip"><span>WPM</span><strong id="test-wpm">0</strong></div>
+      <div class="stat-chip"><span>Accuracy</span><strong id="test-acc">100%</strong></div>
+    </div>
+
+    <div class="scroll-panel scroll-panel--test">
+      <div class="drill-text" id="test-text"></div>
+    </div>
+
+    <div class="vkeyboard" id="kb-test"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="screen-result">
+    <div class="result-card" id="result-card">
+      <h2 class="result-title" id="result-title">Trial Complete</h2>
+      <div class="result-stats">
+        <div><span>WPM</span><strong id="result-wpm">0</strong></div>
+        <div><span>Accuracy</span><strong id="result-acc">0%</strong></div>
+      </div>
+      <p class="result-msg" id="result-msg"></p>
+      <div class="result-actions" id="result-actions"></div>
+    </div>
+  </section>
+
+  <!-- BOSS LEVEL SELECT -->
+  <section class="screen" id="screen-boss-select">
+    <header class="topbar">
+      <button class="back-btn" data-nav="home">← Dojo</button>
+      <h2 class="screen-title">Boss Fight</h2>
+      <span class="spacer"></span>
+    </header>
+    <p class="screen-sub">Climb five ranks of rising difficulty. Defeat Muge-Kensei in the final rank to win.</p>
+
+    <div class="battle-section">
+      <div class="battle-levels" id="battle-levels"></div>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section class="screen" id="screen-battle">
+    <div class="battle-hud">
+      <button class="back-btn back-btn--light" id="battle-back-btn">← Retreat</button>
+      <div class="battle-hud-mid">
+        <span class="hud-label"><span id="battle-level-word">Rank</span> <strong id="battle-level">1</strong></span>
+        <span class="hud-label">Score <strong id="battle-score">0</strong></span>
+      </div>
+      <div class="lives" id="battle-lives"></div>
+    </div>
+
+    <div class="boss-hp-wrap" id="boss-hp-wrap" hidden>
+      <span class="boss-hp-name" id="boss-hp-name">Ryūkage</span>
+      <div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp-fill"></div></div>
+    </div>
+
+    <div class="battle-field" id="battle-field">
+      <div class="player" id="battle-player">
+      <img src="samurai_idle.png" alt="Samurai" class="player-img">
+    </div>
+      <div class="boss-figure" id="boss-figure" hidden>
+        <div class="boss-card">
+          <img src="boss_1.png" class="boss-img-blur" aria-hidden="true" id="boss-img-blur">
+          <img src="boss_1.png" alt="Boss" class="boss-img" id="boss-img">
+          <div class="boss-card-overlay"></div>
+        </div>
+      </div>
+      <div class="dojo-line"></div>
+    </div>
+
+    <div class="vkeyboard vkeyboard--battle" id="kb-battle"></div>
+  </section>
+
+  <!-- BATTLE RESULT -->
+  <section class="screen" id="screen-battle-result">
+    <div class="result-card" id="battle-result-card">
+      <h2 class="result-title" id="battle-result-title">The Battle Ends</h2>
+      <div class="result-stats">
+        <div><span>Ninjas Felled</span><strong id="battle-result-kills">0</strong></div>
+        <div><span>Score</span><strong id="battle-result-score">0</strong></div>
+        <div><span id="battle-result-level-label">Rank Reached</span><strong id="battle-result-level">1</strong></div>
+      </div>
+      <p class="result-msg" id="battle-result-msg"></p>
+      <div class="result-actions" id="battle-result-actions"></div>
+    </div>
+  </section>
+
+  <!-- OPTIONS -->
+  <section class="screen" id="screen-options">
+    <header class="topbar">
+      <button class="back-btn" data-nav="home">← Dojo</button>
+      <h2 class="screen-title">Options</h2>
+      <span class="spacer"></span>
+    </header>
+    <div class="options-card">
+      <p>Your progress lives only in this browser.</p>
+      <button class="plaque plaque--danger" id="reset-progress">Reset All Progress</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- hidden capture input used across practice / test / battle -->
+<input type="text" id="capture-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+<script src="app.js"></script>
+</body>
+</html>
