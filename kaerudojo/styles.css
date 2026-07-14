@@ -273,6 +273,7 @@ body{
 .ch.space{ width:0.6em; }
 .ch.correct{ color:var(--jade); text-shadow:0 0 6px rgba(79,157,141,.5); }
 .ch.incorrect{ color:var(--crimson); text-decoration:underline; text-decoration-color:var(--crimson); text-shadow:0 0 6px rgba(178,58,72,.6); }
+.ch.incorrect.space{ background:rgba(178,58,72,.25); border-radius:2px; box-shadow:0 0 4px rgba(178,58,72,.4); }
 .ch.current{ background:var(--gold-light); border-radius:2px; color:var(--ink); box-shadow:0 0 8px rgba(233,200,120,.8); animation:caretPulse 1s ease-in-out infinite; }
 .ch.pending{ color:#a89a7c; }
 @keyframes caretPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(201,151,63,.6);} 50%{ box-shadow:0 0 0 4px rgba(201,151,63,0);} }
@@ -1069,6 +1070,8 @@ body{
   .boss-card{ width: 100%; height: 100%; border-width: 2px; }
   .training-card{ flex-direction:column; align-items:flex-start; gap:10px; }
   .training-card-right{ align-items:flex-start; flex-direction:row; gap:8px; }
+  .kb-hands-wrap{ max-width:290px; height:55px; }
+  .hand-svg{ width:120px; height:55px; }
 }
 
 @media (prefers-reduced-motion: reduce){
